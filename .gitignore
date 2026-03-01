@@ -1,0 +1,185 @@
+# 通用忽略文件
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+~*
+
+# 开发环境
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 依赖目录
+node_modules/
+**/node_modules/
+**/target/
+**/build/
+**/dist/
+**/out/
+
+# 编译输出
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# 系统文件
+*.sys
+*.dll
+*.exe
+*.so
+*.dylib
+
+# 编辑器文件
+.vscode/
+.idea/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 日志文件
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# 运行时数据
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# 覆盖率目录
+coverage/
+*.lcov
+
+# 依赖锁定文件
+package-lock.json
+yarn.lock
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 测试快照
+__snapshots__/
+*.snap
+
+# 生产构建
+build/
+dist/
+
+# 杂项
+*.tgz
+.yarn/
+.cache/
+.parcel-cache/
+
+# Spring Boot
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Docker
+docker-compose.override.yml
+
+# 本地开发配置
+**/application-local.properties
+**/application-dev.properties
+
+# 前端特定
+frontend/cogninav-web/.env
+frontend/cogninav-web/.env.local
+frontend/cogninav-web/.env.development.local
+frontend/cogninav-web/.env.test.local
+frontend/cogninav-web/.env.production.local
+
+# 后端特定
+backend/cogninav-api/.mvn/wrapper/maven-wrapper.properties
+backend/cogninav-api/mvnw
+backend/cogninav-api/mvnw.cmd
+
+# 文档生成
+**/apidocs/
+**/javadoc/
+
+# 临时文件
+temp/
+tmp/
+
+# 密钥文件
+*.key
+*.pem
+*.crt
+*.cer
+
+# 配置文件（生产环境应通过环境变量配置）
+config/
+!config/example/
+
+# 媒体文件（大文件应使用Git LFS）
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.flac
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.ico
+*.svg

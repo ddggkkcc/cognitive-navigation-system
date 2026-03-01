@@ -1,0 +1,138 @@
+version: '3.8'
+
+services:
+  # PostgreSQL数据库
+  postgres:
+    image: postgres:16-alpine
+    container_name: cogninav-postgres
+    environment:
+      POSTGRES_DB: cogninav
+      POSTGRES_USER: cogninav
+      POSTGRES_PASSWORD: cogninav123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cogninav"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cogninav-network
+
+  # Redis缓存
+  redis:
+    image: redis:7-alpine
+    container_name: cogninav-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cogninav-network
+
+  # Neo4j图数据库
+  neo4j:
+    image: neo4j:5-community
+    container_name: cogninav-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/cogninav123
+      NEO4J_PLUGINS: '["apoc"]'
+    ports:
+      - "7474:7474"  # HTTP
+      - "7687:7687"  # Bolt
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - neo4j_import:/var/lib/neo4j/import
+      - neo4j_plugins:/plugins
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "cogninav123", "RETURN 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - cogninav-network
+
+  # Elasticsearch搜索
+  elasticsearch:
+    image: elasticsearch:8.13.0
+    container_name: cogninav-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - cogninav-network
+
+  # Kibana (可选，用于Elasticsearch可视化)
+  kibana:
+    image: kibana:8.13.0
+    container_name: cogninav-kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    networks:
+      - cogninav-network
+
+  # Redis可视化工具 (可选)
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: cogninav-redis-commander
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    networks:
+      - cogninav-network
+
+  # PostgreSQL管理工具 (可选)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: cogninav-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@cogninav.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - cogninav-network
+
+  # Neo4j浏览器 (已包含在Neo4j中，通过7474端口访问)
+
+volumes:
+  postgres_data:
+  redis_data:
+  neo4j_data:
+  neo4j_logs:
+  neo4j_import:
+  neo4j_plugins:
+  elasticsearch_data:
+
+networks:
+  cogninav-network:
+    driver: bridge
